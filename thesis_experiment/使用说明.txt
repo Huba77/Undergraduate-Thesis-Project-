@@ -1,0 +1,162 @@
+================================================================================
+8D超混沌图像加密实验 - 使用说明
+================================================================================
+
+一、项目简介
+------------
+本项目是基于8D超混沌系统和优化算法（遗传算法、蚁群算法）的图像加密实验。
+实现了完整的图像加密、解密、安全性分析和参数优化功能。
+
+二、文件说明
+------------
+核心代码文件:
+  - hyperchaos.py           : 8D超混沌系统实现
+  - image_encryption.py     : 图像加密/解密算法
+  - genetic_algorithm.py    : 遗传算法优化
+  - ant_colony.py          : 蚁群算法优化
+  - security_metrics.py    : 安全性评估指标
+  - main.py               : 主程序（完整实验）
+  - test_quick.py         : 快速测试脚本
+
+辅助文件:
+  - requirements.txt      : Python依赖项
+  - README.md            : 详细说明文档
+  - run_experiment.bat   : Windows启动脚本
+  - run_experiment.sh    : Linux/Mac启动脚本
+
+三、环境要求
+------------
+1. Python 3.7 或更高版本
+2. 操作系统: Windows / macOS / Linux
+
+四、安装步骤
+------------
+1. 安装Python (如果尚未安装):
+   访问 https://www.python.org/downloads/ 下载并安装
+   安装时请勾选 "Add Python to PATH"
+
+2. 安装依赖项:
+   打开终端(命令行)，进入项目目录，执行:
+   
+   pip install -r requirements.txt
+   
+   或者手动安装:
+   pip install numpy scipy Pillow opencv-python matplotlib
+
+五、运行实验
+------------
+
+方式1: 快速测试 (推荐首次运行)
+  python test_quick.py
+  
+  这将快速测试所有模块是否正常工作，约需1-2分钟。
+
+方式2: 完整实验
+  python main.py
+  
+  这将运行所有5个实验，包括:
+  - 实验1: 基本加密/解密测试
+  - 实验2: 安全性分析
+  - 实验3: 遗传算法优化
+  - 实验4: 蚁群算法优化
+  - 实验5: 算法比较
+  
+  完整实验可能需要30分钟到1小时，取决于计算机性能。
+
+方式3: 使用自定义图像
+  python main.py 你的图像路径.jpg
+
+方式4: 使用启动脚本 (Windows)
+  双击 run_experiment.bat
+
+方式5: 使用启动脚本 (Linux/Mac)
+  ./run_experiment.sh
+
+六、实验结果
+------------
+实验结果将保存在 results/ 目录中:
+
+  results/images/     : 加密/解密图像
+  results/plots/      : 可视化图表
+  results/data/       : 分析数据(JSON格式)
+
+七、核心功能说明
+----------------
+
+1. 8D超混沌系统
+   - 基于论文中的8维超混沌微分方程
+   - 默认参数: tau = [10.0, 76.0, 3.0, 0.2, 0.1, 0.1, 0.2]
+   - 具有6个正的Lyapunov指数
+
+2. 图像加密算法
+   - 置乱: 使用Logistic混沌映射打乱像素位置
+   - 扩散: 使用8D超混沌序列改变像素值
+   - 支持XOR、加法、乘法等多种扩散模式
+
+3. 遗传算法优化
+   - 种群大小: 30
+   - 迭代代数: 50
+   - 优化目标: NPCR、UACI、信息熵、相关性
+
+4. 蚁群算法优化
+   - 蚂蚁数量: 20
+   - 迭代次数: 50
+   - 支持离散和连续两种模式
+
+5. 安全性评估指标
+   - 直方图分析
+   - 相关系数 (水平/垂直/对角)
+   - 信息熵
+   - NPCR/UACI (差分攻击分析)
+   - 密钥敏感性
+   - 密钥空间
+
+八、理想值参考
+--------------
+  信息熵: ~8.0
+  NPCR: ~99.6%
+  UACI: ~33.4%
+  相关系数: 接近0
+  密钥空间: > 2^100
+
+九、常见问题
+------------
+
+Q1: 运行速度慢怎么办?
+A: 可以尝试:
+   - 减少优化算法的种群大小/迭代次数
+   - 使用更小的测试图像
+   - 在genetic_algorithm.py和ant_colony.py中修改参数
+
+Q2: 如何修改算法参数?
+A: 编辑相应模块中的__init__方法:
+   - genetic_algorithm.py: 修改GA参数
+   - ant_colony.py: 修改ACO参数
+   - hyperchaos.py: 修改默认tau参数
+
+Q3: 如何验证加密结果?
+A: 查看 results/images/decrypted.png，应该与原始图像几乎相同。
+
+Q4: 出现"ModuleNotFoundError"错误?
+A: 请确保已安装所有依赖项:
+   pip install -r requirements.txt
+
+Q5: 如何单独测试某个模块?
+A: 直接运行对应的Python文件:
+   python hyperchaos.py
+   python image_encryption.py
+   python security_metrics.py
+
+十、参考文献
+------------
+1. Gao, H., Zheng, G., & Gao, T. (2024). A secure image encryption-sharing 
+   based on different diffusion intensities by hyper-chaos according to image 
+   features. Signal, Image and Video Processing, 18, 8119-8130.
+
+十一、联系方式
+-------------
+如有问题或建议，请与导师联系。
+
+================================================================================
+祝你实验顺利！
+================================================================================

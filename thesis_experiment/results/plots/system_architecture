@@ -1,0 +1,140 @@
+// 8D Hyperchaos Image Encryption System Architecture
+digraph {
+	bgcolor=white dpi=150 rankdir=TB
+	node [fontname="Microsoft YaHei" fontsize=11 shape=box style="rounded,filled"]
+	edge [fontname="Microsoft YaHei" fontsize=9]
+	subgraph cluster_main {
+		color=lightblue1 fillcolor=lightblue1 fontcolor=navy fontname="Microsoft YaHei" fontsize=13 label="主控层 (main.py)" style=filled
+		main [label="实验调度器
+(6个实验流程编排)" fillcolor=deepskyblue fontcolor=white shape=component]
+	}
+	subgraph cluster_experiments {
+		color=lightyellow fillcolor=lightyellow fontcolor=darkgoldenrod fontname="Microsoft YaHei" fontsize=13 label="实验模块层" style=filled
+		exp1 [label="实验1
+基本加解密测试" fillcolor=lightyellow]
+		exp2 [label="实验2
+安全性分析" fillcolor=lightyellow]
+		exp3 [label="实验3
+遗传算法优化" fillcolor=lightyellow]
+		exp4 [label="实验4
+蚁群算法优化" fillcolor=lightyellow]
+		exp5 [label="实验5
+算法比较" fillcolor=lightyellow]
+		exp6 [label="实验6
+性能对比" fillcolor=lightyellow]
+	}
+	subgraph cluster_core {
+		color=lightcoral fillcolor=mistyrose fontcolor=darkred fontname="Microsoft YaHei" fontsize=13 label="核心混沌层 (hyperchaos.py)" style=filled
+		hyperchaos [label="8D超混沌系统
+HyperChaos8D" fillcolor=lightcoral fontcolor=white shape=cylinder]
+		lyapunov [label="Lyapunov指数计算
+混沌状态验证" fillcolor=salmon]
+		keystream [label="密钥流生成
+量化处理" fillcolor=salmon]
+	}
+	subgraph cluster_encrypt {
+		color=lightgreen fillcolor=honeydew fontcolor=darkgreen fontname="Microsoft YaHei" fontsize=13 label="图像加密层 (image_encryption.py)" style=filled
+		encryptor [label="ImageEncryptor
+基本加密器" fillcolor=lightgreen]
+		advanced [label="AdvancedImageEncryptor
+高级块级加密器" fillcolor=lightgreen]
+		permute [label="置乱模块
+(Logistic映射)" fillcolor=palegreen]
+		diffuse [label="扩散模块
+(XOR/加法/乘法/链式)" fillcolor=palegreen]
+	}
+	subgraph cluster_opt {
+		color=plum fillcolor=lavenderblush fontcolor=purple fontname="Microsoft YaHei" fontsize=13 label="优化算法层" style=filled
+		subgraph cluster_ga {
+			color=thistle fillcolor=thistle1 label="遗传算法 (genetic_algorithm.py)" style=filled
+			ga [label=GeneticAlgorithm fillcolor=plum]
+			ga_ops [label="选择/交叉/变异
+(SBX/多项式变异)" fillcolor=plum2]
+		}
+		subgraph cluster_aco {
+			color=thistle fillcolor=thistle1 label="蚁群算法 (ant_colony.py)" style=filled
+			aco [label="AntColonyOptimizer
+ContinuousACO" fillcolor=plum]
+			aco_ops [label="信息素更新
+轮盘赌选择" fillcolor=plum2]
+		}
+	}
+	subgraph cluster_eval {
+		color=lightsalmon fillcolor=seashell fontcolor=orangered fontname="Microsoft YaHei" fontsize=13 label="安全评估层 (security_metrics.py)" style=filled
+		analyzer [label="SecurityAnalyzer
+安全性分析器" fillcolor=lightsalmon]
+		histogram [label="直方图分析
+卡方检验" fillcolor=peachpuff]
+		correlation [label="相关性分析
+(水平/垂直/对角)" fillcolor=peachpuff]
+		entropy [label="信息熵计算" fillcolor=peachpuff]
+		npcr [label="差分攻击分析
+NPCR / UACI" fillcolor=peachpuff]
+		keysens [label="密钥敏感性
+密钥空间分析" fillcolor=peachpuff]
+	}
+	subgraph cluster_perf {
+		color=lightsteelblue fillcolor=aliceblue fontcolor=steelblue fontname="Microsoft YaHei" fontsize=13 label="性能对比层 (performance_comparison.py)" style=filled
+		perfcomp [label="PerformanceComparator
+性能比较器" fillcolor=lightsteelblue]
+		timing [label="加密/解密
+时间测量" fillcolor=lightblue]
+		speedup [label="加速比分析
+可视化报告" fillcolor=lightblue]
+	}
+	subgraph cluster_data {
+		color=lightgray fillcolor=whitesmoke fontcolor=dimgray fontname="Microsoft YaHei" fontsize=13 label="数据层" style=filled
+		input_img [label="输入图像
+(PNG/JPG)" fillcolor=white shape=note]
+		output_img [label="结果图像
+(加密/解密)" fillcolor=white shape=note]
+		json_data [label="JSON数据
+(优化结果/分析报告)" fillcolor=white shape=note]
+		plots [label="可视化图表
+(Matplotlib)" fillcolor=white shape=note]
+	}
+	main -> exp1 [color=deepskyblue]
+	main -> exp2 [color=deepskyblue]
+	main -> exp3 [color=deepskyblue]
+	main -> exp4 [color=deepskyblue]
+	main -> exp5 [color=deepskyblue]
+	main -> exp6 [color=deepskyblue]
+	exp1 -> encryptor [color=darkgreen style=dashed]
+	exp1 -> input_img [color=gray style=dotted]
+	exp1 -> output_img [color=gray style=dotted]
+	exp2 -> analyzer [color=orangered style=dashed]
+	exp2 -> encryptor [color=darkgreen style=dashed]
+	exp3 -> ga [color=purple style=dashed]
+	ga -> ga_ops [color=purple]
+	exp4 -> aco [color=purple style=dashed]
+	aco -> aco_ops [color=purple]
+	exp5 -> json_data [color=gray style=dotted]
+	exp5 -> plots [color=gray style=dotted]
+	exp6 -> perfcomp [color=steelblue style=dashed]
+	perfcomp -> timing [color=steelblue]
+	perfcomp -> speedup [color=steelblue]
+	encryptor -> permute [color=darkgreen]
+	encryptor -> diffuse [color=darkgreen]
+	advanced -> permute [color=darkgreen]
+	advanced -> diffuse [color=darkgreen]
+	encryptor -> hyperchaos [label="生成密钥流" color=darkred penwidth=2]
+	advanced -> hyperchaos [label="生成密钥流" color=darkred penwidth=2]
+	hyperchaos -> keystream [color=darkred]
+	hyperchaos -> lyapunov [color=darkred style=dashed]
+	ga -> lyapunov [label="验证超混沌" color=purple style=dashed]
+	aco -> lyapunov [label="验证超混沌" color=purple style=dashed]
+	ga -> encryptor [label="评估适应度" color=purple style=dashed]
+	aco -> encryptor [label="评估适应度" color=purple style=dashed]
+	ga -> analyzer [label="NPCR/UACI/熵" color=purple style=dotted]
+	aco -> analyzer [label="NPCR/UACI/熵" color=purple style=dotted]
+	analyzer -> histogram [color=orangered]
+	analyzer -> correlation [color=orangered]
+	analyzer -> entropy [color=orangered]
+	analyzer -> npcr [color=orangered]
+	analyzer -> keysens [color=orangered]
+	perfcomp -> encryptor [label="测量时间" color=steelblue style=dashed]
+	perfcomp -> json_data [color=gray style=dotted]
+	perfcomp -> plots [color=gray style=dotted]
+	analyzer -> json_data [color=gray style=dotted]
+	analyzer -> plots [color=gray style=dotted]
+}

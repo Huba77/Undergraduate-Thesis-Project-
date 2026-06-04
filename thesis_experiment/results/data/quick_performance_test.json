@@ -1,0 +1,26 @@
+{
+  "default": {
+    "encrypt_mean": 2.616144010000092,
+    "encrypt_std": 2.458040567561403,
+    "decrypt_mean": 2.6732564000000214,
+    "decrypt_std": 2.5283766567302384,
+    "total_mean": 5.2894004100001135,
+    "total_std": 4.986403831255775
+  },
+  "ga_optimized": {
+    "encrypt_mean": 2.949074199999935,
+    "encrypt_std": 2.785482571999486,
+    "decrypt_mean": 3.0385892533333085,
+    "decrypt_std": 2.9033549966617147,
+    "total_mean": 5.987663453333243,
+    "total_std": 5.688796740052819
+  },
+  "aco_optimized": {
+    "encrypt_mean": 3.596490403333185,
+    "encrypt_std": 3.679207167150119,
+    "decrypt_mean": 3.5748962066666237,
+    "decrypt_std": 3.6422273275199433,
+    "total_mean": 7.171386609999808,
+    "total_std": 7.321434042666149
+  }
+}
